@@ -1,7 +1,7 @@
 public class Character {
-    protected String name;
-    protected int health;
-    protected Weapon weapon;
+    private final String name;
+    private int health;
+    private Weapon weapon;
 
 
     public Character(String name, int health, Weapon weapon) {
@@ -10,17 +10,33 @@ public class Character {
         this.weapon = weapon;
     }
 
-    public void attack() {
-        if (health <= 0) {
+    public void attack(Character target) {
+        if (!isAlive()) {
             System.out.println(name + " мертв и не может атаковать!");
             return;
         }
-        int amount = 10;
+        if (weapon == null) {
+            throw new NoWeaponException(name + " безоружен и не может атаковать!");
+        }
 
+
+        int damage = weapon.getDamage();
+        System.out.println(
+                name + " атакует " + target.getName() +
+                        " с помощью " + weapon.getName() +
+                        " на " + damage + " урона.");
+        target.takeDamage(damage);
     }
 
     public void takeDamage(int amount) {
-        this.health -= amount;
+        if (amount < 0) {
+            return;
+        }
+        health -= amount;
+        if (health < 0) {
+            health = 0;
+        }
+        System.out.println(name + " получает " + amount + " урона. Здоровье: " + health);
     }
 
     public String getName() {
@@ -31,10 +47,15 @@ public class Character {
         return health;
     }
 
-//    public void attack(int amount) {
-//    }
-
     public boolean isAlive(){
         return health > 0;
     }
+    public void setWeapon (Weapon weapon) {
+        this.weapon = weapon;
+    }
+
+    public Weapon getWeapon() {
+        return weapon;
+    }
 }
+

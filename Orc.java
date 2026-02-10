@@ -1,32 +1,20 @@
 public class Orc extends Character {
-    private static final int ATTACK_COST = 6;
-    private int health;
+    private static final int BASE_HEALTH = 100;
 
-    public Orc(String name, Weapon weapon) {
-        super(name, 150, weapon);
-    }
-
-    //    @Override
-//    public  void attack() {
-//        this.attack(20);
-//    }
-    @Override
-    public void attack() {
-        if (this.health <= 0) {
-            System.out.println(name + " мёртв!");
-            return;
-        }
-        System.out.println(name + " бьёт " + weapon.getName());
+    public Orc(String name) {
+        super(name, BASE_HEALTH, new Sword());
     }
 
     @Override
     public void takeDamage(int amount) {
-        this.health -= (amount / 2);
-        System.out.println(name + " получает урон. Здоровье: " + health);
+        int reduced = amount / 2;
+        super.takeDamage(reduced);
     }
 
     @Override
-    public boolean isAlive() {
-        return health > 0;
+    public void attack(Character target) {
+        System.out.println(getName() + " яростно атакует!");
+        super.attack(target);
     }
 }
+
