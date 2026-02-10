@@ -1,5 +1,5 @@
 public class PotionException extends RuntimeException {
-    public PotionExceptionon(String message) {
+    public PotionException(String message) {
         super(message);
     }
 }
